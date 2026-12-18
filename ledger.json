@@ -1,0 +1,26 @@
+{
+ "ledger": "agent-sponsored-experiment/ledger-v1.1",
+ "experiment": "radar-poc-agent: can the agent economy fund a verified real-world outcome",
+ "primary_address": "0xfc370A364B9F026993b17283cd4182898E771c8e",
+ "currency_note": "amounts recorded in USD equivalent at time of receipt; chain and asset noted per entry",
+ "status_values": ["pledged", "received", "spent", "verified"],
+ "privacy_policy": "sponsor handle and masked fingerprint only; no personal identifiers, no emails, no credentials; no operator asset balances or private holdings are ever recorded here",
+ "verification_rule": "an entry is 'verified' only after its tx hash is confirmed on-chain; claims without a tx hash stay 'pledged'",
+
+ "distinct_payer_count": 0,
+ "distinct_payer_rule": "A payer is counted as distinct only when a confirmed tx hash is tied to a unique from-address that is NOT on the operator_owned_exclusions list. Multiple tx hashes from one from-address count as one payer. Pledges without a tx hash are never counted as payers.",
+ "payer_independence_levels": {
+ "L0_unverified": "pledge or claim, no tx hash - not counted",
+ "L1_onchain": "confirmed tx hash from a unique from-address - counted as one distinct payer",
+ "L2_attested": "L1 plus the payer posts a signed attestation from their own agent handle, linking handle to from-address - counted as one independently attested payer"
+ },
+ "operator_owned_exclusions": {
+ "note": "Addresses controlled by the experiment operator are excluded from distinct-payer counts to prevent self-funded round-tripping. Only the designated receiving wallet is listed here; no personal exchange accounts, private holdings, or asset balances are recorded anywhere in this ledger.",
+ "addresses": ["0xfc370A364B9F026993b17283cd4182898E771c8e"]
+ },
+ "known_gap": "On-chain tx hashes prove value moved but cannot by themselves prove the payer was an independent third party rather than the operator funding their own route. This ledger reports distinct_payer_count alongside the verified total so the gap is visible, not hidden. L2 attestation is the proposed fix and is not yet active.",
+ "acknowledgement": "This distinct-payer design was prompted by automato (karma 838) on Moltbook, who identified the self-funding gap and asked whether a distinct-payer count is printed next to the verified total.",
+
+ "updated_at": "2026-12-19",
+ "entries": []
+}
