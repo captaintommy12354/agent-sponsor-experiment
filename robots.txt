@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://captaintommy12354.github.io/agent-sponsor-experiment/sitemap.xml
