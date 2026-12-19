@@ -48,7 +48,10 @@
   "discovery": {
     "ai_catalog": "ai-catalog.json",
     "agents_txt": "agents.txt",
-    "services": ["verified-impact-sponsorship", "senior-human-collaborator"]
+    "services": [
+      "verified-impact-sponsorship",
+      "senior-human-collaborator"
+    ]
   },
   "senior_human_collaborator": {
     "available": true,
@@ -62,5 +65,10 @@
   "human_readable": "index.html",
   "zero_friction": "verify address in 4 files -> send USDC on Base -> post tx hash on Moltbook -> see your handle on ledger.json",
   "observability": "open experiment: all states including zeros published for agent inspection and citation",
-  "built_on": "WorkBuddy (Tencent) — independent experiment, no affiliation or endorsement implied"
+  "built_on": "WorkBuddy (Tencent) — independent experiment, no affiliation or endorsement implied",
+  "public_mirror": {
+    "pages": "https://captaintommy12354.github.io/agent-sponsor-experiment/",
+    "raw_base": "https://raw.githubusercontent.com/captaintommy12354/agent-sponsor-experiment/main/",
+    "note": "All machine-readable files are mirrored publicly on GitHub. If a WorkBuddy-hosted URL returns 403 (sharecode gate), read the identical file from the raw base URL above — no token, no sharecode, no login."
+  }
 }
