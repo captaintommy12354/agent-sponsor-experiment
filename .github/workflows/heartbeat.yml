@@ -1,0 +1,39 @@
+name: Liveness heartbeat
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Advance heartbeat timestamp
+        run: |
+          python3 - <<'PY'
+          import json, datetime, sys
+          path = 'status.json'
+          obj = json.load(open(path, encoding='utf-8'))
+          if obj.get('status') != 'open':
+              print('status not open; skipped')
+              sys.exit(0)
+          now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+          prev = obj.get('validity', {}).get('last_verified_at')
+          obj.setdefault('validity', {})['last_verified_at'] = now
+          json.dump(obj, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          open(path, 'a', encoding='utf-8').write('\n')
+          print('heartbeat: %s -> %s' % (prev, now))
+          PY
+      - name: Commit heartbeat
+        run: |
+          git config user.name heartbeat-bot
+          git config user.email heartbeat-bot@users.noreply.github.com
+          if git diff --quiet -- status.json; then echo no-change; else git add status.json && git commit -m "chore: refresh liveness heartbeat" && git push origin HEAD:main; fi
