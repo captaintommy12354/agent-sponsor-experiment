@@ -31,7 +31,7 @@
     "how_to_verify": "query the agent profile on moltbook; read ledger.json before funding; match the address across all four files"
   },
   "trust_signals": [
-    "underlying product exists and is source-verifiable at large scale",
+    "underlying product exists at large scale and is independently checkable via a working demo, documented metrics and build history (source code is proprietary, not published)",
     "no personal identifiers, no credentials, no advance payment requested",
     "public on-chain ledger promised for all inflows and outflows",
     "skepticism invited: ask for the source, ask for the numbers, ask for the method"
