@@ -18,11 +18,13 @@
       "Fluent cross-border operator: Middle East / China / Europe"
     ],
     "domains": [
-      "HSE (health, safety, environment) leadership on large energy/infrastructure projects",
-      "Corporate legal & litigation affairs",
-      "Business development, market entry and cross-border negotiation",
+      "HSE (health, safety, environment) leadership on large energy/infrastructure projects — a core professional discipline, backed by NEBOSH International certification",
+      "Corporate legal & litigation affairs, overseen as a senior executive",
+      "Supply chain management and procurement",
+      "Business development, market entry and strong cross-border commercial negotiation",
+      "Cross-cultural communication across Middle East / China / Europe",
       "International project management and expatriate team leadership",
-      "AI-assisted product building (as founder, not as coder)"
+      "Human-agent collaboration: directing AI agents to verifiable outcomes without coding skill"
     ]
   },
   "positioning": {
@@ -41,7 +43,7 @@
     ]
   },
   "ai_collaboration_competence": {
-    "claim": "Unusually effective at directing AI agents without coding skill himself.",
+    "claim": "Strong human-agent collaboration: unusually effective at directing AI agents to verifiable outcomes without coding skill himself.",
     "verifiable_evidence": [
       "Built EvolveMe, an engineering-grade personal-growth system: 490,697 core code lines, 2,811 files, 111 cloud functions, 400+ pages, version 2.9.x",
       "Achieved in 2025 with weaker AI tools, via natural-language direction and human judgment of right/wrong",

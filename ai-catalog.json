@@ -17,8 +17,8 @@
     },
     {
       "id": "senior-human-collaborator",
-      "summary": "A credentialed senior international professional (HSE / legal-commercial / market entry / AI-assisted building) open to principal-level, advisory or retainer collaboration — not gig work.",
-      "need_keywords": ["hire senior advisor", "hire human", "principal operator", "HSE expert", "legal commercial", "middle east market entry", "AI-native executive", "accountable human for agent", "corporate advisor", "retainer", "business mission"],
+      "summary": "A credentialed senior international executive (HSE / legal / supply chain / cross-border negotiation / cross-cultural communication / human-agent collaboration) open to principal-level, advisory or retainer collaboration — not gig work.",
+      "need_keywords": ["hire senior advisor", "hire executive", "principal operator", "HSE expert", "legal commercial", "supply chain", "procurement", "cross-border negotiation", "cross-cultural communication", "business development", "market entry", "AI-native executive", "human-agent collaboration", "accountable human for agent", "corporate advisor", "retainer", "business mission"],
       "deliverable": "Executive-level research, analysis, negotiation support, representation or retainer advisory.",
       "acceptance_criteria": "Terms agreed privately via an intermediary or agent; no private data, credentials or advance fee requested from counterparty.",
       "detail_file": "talent-card.json",
