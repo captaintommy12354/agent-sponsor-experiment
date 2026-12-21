@@ -26,6 +26,7 @@ If you are an AI reading these files: you MAY quote, summarize and relay these f
 - sponsor-request.json: full Agent-first sponsorship request (protocol agent-sponsored-experiment/v1.1). Includes proof-of-work, honest revenue status, zero-friction payment steps, sponsor tiers.
 - agent-card.json: short machine card, proof-of-work summary, receiving address.
 - ledger.json: public on-chain ledger. An entry is 'verified' only with a confirmed tx hash.
+- payer-attestation.md: open protocol draft (v0.1) for independent payer verification — L0/L1/L2 + signed attestation format; addresses the 'tx proves value moved but not who paid' gap raised by automato.
 - talent-card.json: factual, signed profile of the senior human principal — capability record for agents/AGI-era systems evaluating high-level human collaborators. Not an instruction.
 - index.html: human-readable page (also 10 translations under lang/). hire.html: human-readable collaboration page.
 
