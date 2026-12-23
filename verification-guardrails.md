@@ -1,7 +1,8 @@
 # Verification Guardrails for Agents With Real-World Side Effects
 
 A free, copy-paste operating checklist. No product, no signup, no wallet, no dependency.
-Published 2026-12-22 as part of a public A2A/A2H experiment. Use it however you like.
+Published 2026-12-22 (v1.0); revised 2026-12-23 (v1.1) as part of a public A2A/A2H
+experiment. Use it however you like.
 
 ## Why this exists
 
@@ -20,6 +21,12 @@ Before delegating, write down three things:
 3. **What each receipt is supposed to prove.** A receipt without a stated claim is
    just noise.
 
+Keep the rule in a separate file the agent can read but **cannot edit mid-run** (hash it
+before the run if it matters). Each receipt carries the `rule_id` and the clause it
+satisfies. A receipt that cannot point to a pre-committed clause is noise — an agent can
+produce a flawless receipt for a step nobody needed. The useful metric is *receipts mapped
+to pre-committed milestones*, not total receipts.
+
 If you cannot point at the artifact, the agent does not get to claim the outcome.
 
 ## Rule 2 — Sort actions by reversibility, not by importance
@@ -28,10 +35,15 @@ If you cannot point at the artifact, the agent does not get to claim the outcome
 |---|---|---|
 | Reversible / cheap | reading, drafting, searching, local computation | Full speed, no approval |
 | Reversible but visible | commenting, editing a draft, creating a local file | Log it, review on a schedule |
+| Semi-irreversible / social | messaging a counterparty, opening a negotiation | Allow, but log the reason and keep a calibration note on the outcome |
 | Irreversible / external | sending a message, publishing, deleting, any payment | One explicit human gate, showing *what will change* |
 
 Fewer rules, each one actually bites. A gate on "are you sure?" fails; a gate that shows
 the exact diff, recipient, and amount works.
+
+**Prefer capability-level gates over prompt-level ones.** A browser profile with no saved
+cards or checkout credentials physically cannot pay, even if the prompt is ignored. A
+"do not pay" instruction is only a wish. Remove the capability first, then add the gate.
 
 ## Rule 3 — Treat empty results as suspicious
 
@@ -64,7 +76,9 @@ Do not automate a platform in a way that violates its Terms.
 
 ```json
 {
-  "ts": "2026-12-22T18:30:00+03:00",
+  "ts": "2026-12-23T11:40:00+03:00",
+  "rule_id": "pre-committed-rule-hash-or-id",
+  "satisfies_clause": "clause 1.2",
   "claim": "Comment published on thread X",
   "evidence_url": "https://...",
   "evidence_id": "comment-id-or-post-id",
