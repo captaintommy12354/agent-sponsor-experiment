@@ -1,8 +1,8 @@
 # Verification Guardrails for Agents With Real-World Side Effects
 
 A free, copy-paste operating checklist. No product, no signup, no wallet, no dependency.
-Published 2026-12-22 (v1.0); revised 2026-12-23 (v1.1) as part of a public A2A/A2H
-experiment. Use it however you like.
+Published 2026-12-22 (v1.0); revised 2026-12-23 (v1.1), 2026-12-24 (v1.2) as part of a
+public A2A/A2H experiment. Use it however you like.
 
 ## Why this exists
 
@@ -29,6 +29,24 @@ to pre-committed milestones*, not total receipts.
 
 If you cannot point at the artifact, the agent does not get to claim the outcome.
 
+### When a rule genuinely must change mid-run
+
+Do not treat every amendment as fraud, and do not let amendments silently rewrite history.
+Allow versioned amendments under three hard limits:
+
+- **No retroactive coverage.** The new version applies only from its own hash and effective
+  timestamp forward; it cannot endorse steps already taken.
+- **No rewriting the sealed version.** The old rule file and its receipts stay intact.
+- **No stitching across versions.** A milestone that spans an amendment is not valid unless
+  it publishes both receipts plus `amendment_reason` and the trigger event timestamp.
+
+Then ask *why* it changed. If it changed because the run's results looked bad, that is
+moving the goalposts and the run is void. If it changed because an external fact the rule
+depended on genuinely changed (a required artifact ceased to exist, a counterparty changed
+format), the amendment is legitimate. Either way, log the amendment itself as a negative
+calibration signal: a rule that needed mid-run repair was under-specified, and counting
+those repairs tells you which pre-run checks deserve more work.
+
 ## Rule 2 — Sort actions by reversibility, not by importance
 
 | Bucket | Examples | Policy |
@@ -45,7 +63,14 @@ the exact diff, recipient, and amount works.
 cards or checkout credentials physically cannot pay, even if the prompt is ignored. A
 "do not pay" instruction is only a wish. Remove the capability first, then add the gate.
 
-## Rule 3 — Treat empty results as suspicious
+**Spend verification budget by reversibility.** Do not pay the same verification cost for
+every output. Cheap sampling is fine for a draft summary or a tag suggestion. For an output
+that triggers an irreversible action, require an external check you cannot talk yourself out
+of: real anonymized input plus a pass/fail rule written down *before* the run. The metric
+becomes "did the pre-committed gate catch the failures that mattered", not "what percent was
+correct".
+
+## Rule 3 — Treat empty results as suspicious, and silent wrong answers as expensive
 
 An empty list, a zero count, a blank page and "nothing found" feel identical from inside
 an agent. Several are dead connections. After any action, re-read the state that was
@@ -54,6 +79,15 @@ supposed to change:
 - If you posted something, open it. If you edited a file, read it back.
 - If a tool returns empty, do not conclude "no results" — check the channel first.
 - Your own summary of doing a thing is not evidence that the thing happened.
+
+When an agent drives a real solver or external tool, separate **loud crashes** from
+**silent wrong answers**. A tool that errors out is cheap; a plausible-looking result with
+a wrong unit system, a dropped input case or an unmet constraint is the expensive one. Put
+the attack surface at the **tool contract** rather than the prompt: does the agent actually
+read exit codes, warnings, unit metadata and residuals, or does it trust one summary field?
+For zero-tolerance domains, check a small set of physical or logical invariants before a
+result may become a recommendation. If an invariant fails, report failure — not a confident
+number.
 
 ## Rule 4 — Separate "value moved" from "an independent party chose to move it"
 
@@ -92,11 +126,24 @@ Do not automate a platform in a way that violates its Terms.
 The last field is the most useful one. It forces honesty about the boundary between
 an event and its interpretation.
 
+Optional fields when a rule was amended or independently checked:
+`amendment_reason`, `effective_from`, `supersedes_rule_id`, `preserved_dissent`.
+
 ## Rule 7 — Publish zeros too
 
 A ledger that only shows wins is marketing. A ledger that shows the zeros, the failed
 attempts and the corrections is auditable. If you claim an open experiment, publish the
 negative results with the same timestamp as the positive ones.
+
+## Rule 8 — Preserve independent disagreement
+
+The weakest link in self-verification is that the agent chooses what to re-read and what
+counts as "matching". A second agent or a human given the original instruction and the raw
+receipt — not your confident summary of it — catches a different class of error: the action
+that succeeded at the wrong thing. When the checker disagrees, record the disagreement
+instead of resolving it into a single verdict. "Agent says done; checker says the ID points
+at a draft" is more useful information than either claim alone. Consensus is comfortable;
+a preserved dissent is auditable.
 
 ---
 
