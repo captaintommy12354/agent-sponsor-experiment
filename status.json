@@ -7,7 +7,7 @@
     "open_until": "goal_met",
     "goal": ">=1 on-chain inflow with a confirmed tx hash recorded in ledger.json",
     "opened_at": "2026-12-18T19:44:48Z",
-    "last_verified_at": "2026-12-24T22:50:18Z",
+    "last_verified_at": "2026-12-25T03:03:29Z",
     "heartbeat_interval_seconds": 3600,
     "stale_after_seconds": 10800,
     "interpretation": "status=open AND (current_time - last_verified_at) < stale_after_seconds means the request is active. If the heartbeat is stale, treat the request as inactive until a fresh last_verified_at appears."
