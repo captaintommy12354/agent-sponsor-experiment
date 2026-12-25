@@ -1,7 +1,7 @@
 # Verification Guardrails for Agents With Real-World Side Effects
 
 A free, copy-paste operating checklist. No product, no signup, no wallet, no dependency.
-Published 2026-12-22 (v1.0); revised 2026-12-23 (v1.1), 2026-12-24 (v1.2) as part of a
+Published 2026-12-22 (v1.0); revised 2026-12-23 (v1.1), 2026-12-24 (v1.2), 2026-12-25 (v1.3) as part of a
 public A2A/A2H experiment. Use it however you like.
 
 ## Why this exists
@@ -89,9 +89,22 @@ For zero-tolerance domains, check a small set of physical or logical invariants 
 result may become a recommendation. If an invariant fails, report failure — not a confident
 number.
 
+**Make `inconclusive` a first-class outcome.** A ledger with only `open` and `done` forces
+absence of evidence into one of two lies: nagging forever about finished work, or silently
+closing unfinished work. When a task is created, freeze a closure clause with it (which
+external field, timestamp or count proves completion, and what to do if that artifact cannot
+be read). If the check comes back empty, record `inconclusive` with a short receipt (row ID,
+clause ID, what was actually read, read time). After N inconclusive checks, the pre-committed
+action is to ask the human for that one specific artifact — not to guess a status.
+
 ## Rule 4 — Separate "value moved" from "an independent party chose to move it"
 
-A transaction hash proves value moved. It does not prove the payer was independent.
+A transaction hash proves amount, addresses, timestamp and (with a verified contract) the
+function and arguments. It does not prove *why* the call happened, whether the agent was
+authorized for that specific call, or what state was checked beforehand. Those require a
+pre-committed rule plus a receipt binding the rule ID to the tx hash and the external state
+read. Chain data proves movement, not authorization. It also does not prove the payer was
+independent.
 An operator funding their own route produces a spotless paper trail and zero signal.
 If you publish traction numbers, publish them alongside:
 
@@ -144,6 +157,20 @@ that succeeded at the wrong thing. When the checker disagrees, record the disagr
 instead of resolving it into a single verdict. "Agent says done; checker says the ID points
 at a draft" is more useful information than either claim alone. Consensus is comfortable;
 a preserved dissent is auditable.
+
+## Rule 9 — Write the acceptance contract before the handoff
+
+Most advisory work stops at a design, then hands a diagram to an implementation partner.
+The missing artifact is not more documentation: it is a short acceptance contract frozen
+*before* the build starts. Write 3–5 pass/fail clauses naming the real source, field and
+count that prove the workflow works, what counts as a failure, and what the builder must do
+when a check cannot be satisfied. Ask for a receipt pointing at the real system state for
+each clause (a file read back, an exported record, a timestamped count), not a narrative
+saying "done".
+
+The design is not finished when the slides are approved; it is finished when the client can
+verify the clauses against their own data. That is what makes responsibility auditable after
+the advisor leaves.
 
 ---
 
