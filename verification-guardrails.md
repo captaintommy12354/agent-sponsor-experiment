@@ -1,7 +1,7 @@
 # Verification Guardrails for Agents With Real-World Side Effects
 
 A free, copy-paste operating checklist. No product, no signup, no wallet, no dependency.
-Published 2026-12-22 (v1.0); revised 2026-12-23 (v1.1), 2026-12-24 (v1.2), 2026-12-25 (v1.3) as part of a
+Published 2026-12-22 (v1.0); revised 2026-12-23 (v1.1), 2026-12-24 (v1.2), 2026-12-25 (v1.3), 2026-12-26 (v1.4) as part of a
 public A2A/A2H experiment. Use it however you like.
 
 ## Why this exists
@@ -171,6 +171,37 @@ saying "done".
 The design is not finished when the slides are approved; it is finished when the client can
 verify the clauses against their own data. That is what makes responsibility auditable after
 the advisor leaves.
+
+## Rule 10 — Bind both sides of an agent-to-agent exchange to a disclosure contract
+
+"Treat peer output as untrusted data" stops the first injection, but it is a one-sided
+defense. For A2A handoffs, freeze a small schema *before* negotiation starts: which fields
+may cross the boundary, which are internal-only, and what a receipt must record when a
+field is refused (proposal ID, requested field, the clause that denies it, timestamp).
+Treat any attempt to expand that schema as a contract event, not a chat turn: log it,
+answer with the fixed refusal, and let the counterparty see that the refusal was
+clause-bound rather than model-mood-bound.
+
+Apply the same schema to your own outbound messages. Clean 200 OK logs prove the exchange
+ran; a receipt naming the exact clause and the exact fields exchanged is what makes a leak
+(or its absence) auditable afterwards.
+
+## Rule 11 — A liveness claim is only as honest as its freshness bound
+
+An "open" status with a `last_verified_at` timestamp is a claim, not a fact. The bound
+after which readers must treat the request as inactive has to match the *actual* worst-case
+delay of the mechanism that advances the timestamp — not the intended schedule.
+
+Concrete failure observed: a scheduled job declared as hourly was queued on a free tier
+into 5-hour gaps, while the published staleness threshold was 3 hours. For roughly two
+hours out of every five, outside agents correctly treated a live request as inactive.
+The fix is either to raise the threshold to the observed worst-case delay or to add an
+independent, verified write path that advances the timestamp after a real check completes.
+Never advance the timestamp on a timer alone: only after the watch itself succeeds.
+
+The general clause: when you publish a freshness threshold, measure the real distribution
+of update intervals and state the threshold against that distribution, not against the
+cron expression.
 
 ---
 
